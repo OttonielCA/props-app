@@ -1,1 +1,0 @@
-Update the @/context/HANDOVER.md file to add the new functionalities that we implemented to the app. Be as specific and "easy-to-understand" as possible. You need to facilitate the comprehension of the app for the next AI agent to be able to continue working on the app.
