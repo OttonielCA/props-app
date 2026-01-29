@@ -1,0 +1,16 @@
+theoddsapi api keys:
+
+b534602794920826299e26db29be760a:hococo5802@1200b.com
+093238053de03da10fbddd03ff95a0a2:royova1476@coswz.com
+8dfe33660a00b49117dc32de6f73d5c4:yeceh51418@coswz.com
+9a1ecc92422e374dbc9474258354b64a:valag22549@coswz.com
+7f341c87bf3d3a71f1c3fd4ecd95d8f1:merobik251@coswz.com
+5479605516628e6487c864ea2abf5f30:cahagic289@1200b.com
+96d5e740dcb8007ac2312a8d98dcf010:lipokop153@coswz.com
+caa20e61654bcf9a116b0ac607bda1fa:namejes471@coswz.com
+a0564829045f413a24f16c1a08ec2ad5:jecav63467@coswz.com
+e0f2873c57bb08be8803fbe7f7c93c07:nafita5694@1200b.com
+
+---
+
+GEMINI-API: AIzaSyAG1YZn0DXNHKYKNsGfmL5IKpIgSpRFMmw

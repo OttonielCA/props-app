@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+nba_api
+requests
+pandas
+python-dotenv
+scipy
+numpy
+pydantic
+httpx
+google-genai
+supabase
+gunicorn
