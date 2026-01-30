@@ -15,6 +15,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const getUser = async () => {
+      // Trigger Vercel Build
       const { data: { session } } = await supabase.auth.getSession();
       if (session?.user) {
         setUser(session.user);
