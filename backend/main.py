@@ -21,6 +21,10 @@ logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
 
 app = FastAPI(title="NBA Player Props Value Bets")
 
+@app.get("/")
+def read_root():
+    return {"status": "ok", "message": "NBA Prop Scanner Backend is Running"}
+
 # CORS
 # CORS Configuration
 origins = ["http://localhost:3000"]
