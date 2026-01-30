@@ -19,11 +19,19 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (session?.user) {
         setUser(session.user);
         // Fetch profile role & referral code
-        const { data: profile } = await supabase
+        const { data: profile, error } = await supabase
           .from('profiles')
           .select('role, referral_code')
           .eq('id', session.user.id)
           .single();
+        
+        if (error) {
+            console.error("PROFILE FETCH ERROR:", error);
+            console.log("User ID:", session.user.id);
+        } else {
+            console.log("Profile Fetched:", profile);
+        }
+
         setRole(profile?.role || 'user');
         setReferralCode(profile?.referral_code || null);
       } else {
