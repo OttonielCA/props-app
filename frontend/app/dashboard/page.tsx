@@ -1,20 +1,20 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
-import { ValueBetTable } from '@/components/ValueBetTable';
-import { SystemConsole } from '@/components/SystemConsole';
-import { Vault } from '@/components/Vault';
-import { fetchValueBets, ValueBet } from '@/lib/api';
+import { ValueBetTable } from '../../components/ValueBetTable';
+import { SystemConsole } from '../../components/SystemConsole';
+import { Vault } from '../../components/Vault';
+import { fetchValueBets, ValueBet } from '../../lib/api';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '@/components/AuthProvider';
+import { useAuth } from '../../components/AuthProvider';
 import { useRouter } from 'next/navigation';
 import { RefreshCw, Activity, Zap, Clock, ShieldCheck, Database, LayoutGrid, Radio, Timer, Target, BarChart3, Info, Sun, Moon, Lock, Calculator, DollarSign, Percent, Wallet, BarChart, History, CheckCircle2, XCircle, Sparkles, LogOut, User, Loader2, Search, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from '../../components/ui/button';
+import { Badge } from '../../components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/tabs";
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 
 export default function Home() {

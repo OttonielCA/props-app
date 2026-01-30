@@ -3,8 +3,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PlayCircle, CircleStop, RefreshCw, Command, Sliders, Moon, ChevronUp, Settings, Key, Clock, Zap, Shield, Eye, EyeOff, Wrench } from 'lucide-react';
-import { fetchSystemConfig, updateSystemConfig, refreshApiKeyCache, SystemConfig } from '@/lib/api';
-import { supabase } from '@/lib/supabase';
+import { fetchSystemConfig, updateSystemConfig, refreshApiKeyCache, SystemConfig } from '../lib/api';
+import { supabase } from '../lib/supabase';
 
 interface SystemStatus {
   mode: string;
