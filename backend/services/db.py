@@ -50,14 +50,6 @@ def get_active_bets_supabase(limit=50):
         from datetime import datetime, timezone, timedelta
         cutoff = (datetime.now(timezone.utc) - timedelta(minutes=15)).isoformat()
         
-        response = supabase.table("latest_bets").select("*").gt("timestamp", cutoff).order("edge_percentage", desc=True).limit(limit).execute()
-        
-        # We need to attach odds_history?
-        # Ideally yes, but for list view maybe not needed?
-        # The frontend chart needs it.
-        # We can fetch it separately or join.
-        # supabase-py select("*, odds_history(*)")
-        
         response = supabase.table("latest_bets").select("*, odds_history(price, timestamp)").gt("timestamp", cutoff).order("edge_percentage", desc=True).limit(limit).execute()
         
         # Transform odds_history to list of dicts
@@ -121,6 +113,15 @@ def get_all_history_supabase():
     except Exception as e:
         print(f"Supabase Error (All History): {e}")
         return []
+
+def get_history_count_supabase():
+    if not supabase: return 0
+    try:
+        response = supabase.table("historical_bets").select("id", count="exact").execute()
+        return response.count or 0
+    except Exception as e:
+        print(f"Supabase Error (Count History): {e}")
+        return 0
 
 def get_user_from_token(token: str):
     if not supabase: return None

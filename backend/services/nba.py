@@ -178,19 +178,26 @@ def get_player_team_name(player_id: int):
     except:
         return "Unknown"
 
-@lru_cache(maxsize=1)
+_league_defense_cache = None
+_league_defense_cache_time = 0
+_league_defense_cache_ttl = 3600  # 1 hour
+
 def get_league_defensive_stats():
-    """Fetches defensive ratings for all teams."""
+    """Fetches defensive ratings for all teams (cached with 1-hour TTL)."""
+    global _league_defense_cache, _league_defense_cache_time
+    current_time = time.time()
+
+    if _league_defense_cache is not None and (current_time - _league_defense_cache_time) < _league_defense_cache_ttl:
+        return _league_defense_cache
+
     try:
-        # Fetch current season dashboard
         stats = LeagueDashTeamStats(measure_type_detailed_defense='Defense', per_mode_detailed='PerGame', headers=HEADERS, timeout=30).get_data_frames()[0]
-        # We want OPP_PTS, OPP_REB, OPP_AST etc.
-        # Format as a map: {TeamName: {stat: value}}
-        # Note: Team stats might have different column names
+        _league_defense_cache = stats
+        _league_defense_cache_time = current_time
         return stats
     except Exception as e:
         print(f"Error fetching league stats: {e}")
-        return None
+        return _league_defense_cache  # Return stale cache on error
 
 def get_team_defense_factor(team_name: str, stat_key: str):
     """

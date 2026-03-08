@@ -82,24 +82,24 @@ export function ValueBetTable({ bets, bankroll, searchQuery, tabName }: ValueBet
           const homeTeamName = teamsFromTitle[1];
 
           return (
-            <div key={mid} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-4">
-                <div className="space-y-3">
-                    <div className="flex items-center gap-3">
+            <div key={mid} className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+              <div className="flex flex-col gap-4 md:gap-6 px-2 md:px-4">
+                <div className="space-y-2 md:space-y-3">
+                    <div className="flex flex-wrap items-center gap-2 md:gap-3">
                         <div className="flex items-center gap-2 text-[10px] font-black text-blue-500 uppercase tracking-[0.2em]">
                             <Swords className="h-3 w-3" />
-                            Live Market Aggregation
+                            Live Market
                         </div>
                         {latestTimestamp && (
-                            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white dark:bg-white/5 rounded-full border border-slate-200 dark:border-white/10 shadow-sm">
+                            <div className="flex items-center gap-1.5 px-2 py-0.5 md:px-2.5 md:py-1 bg-white dark:bg-white/5 rounded-full border border-slate-200 dark:border-white/10 shadow-sm">
                                 <Clock className="h-3 w-3 text-blue-500" />
-                                <span className="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                                    Last sync at {new Date(latestTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                                <span className="text-[9px] md:text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                    {new Date(latestTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                 </span>
                             </div>
                         )}
                     </div>
-                    <h2 className="text-4xl font-black tracking-tighter text-slate-900 dark:text-white uppercase italic">
+                    <h2 className="text-2xl md:text-4xl font-black tracking-tighter text-slate-900 dark:text-white uppercase italic">
                         {matchupTitle}
                     </h2>
                 </div>
@@ -133,76 +133,71 @@ export function ValueBetTable({ bets, bankroll, searchQuery, tabName }: ValueBet
                             return (
                                 <AccordionItem key={playerName} value={playerName} className="border-none">
                                     <Card className="rounded-[28px] border-slate-100 dark:border-white/5 bg-white dark:bg-[#1C1C1E] shadow-sm overflow-hidden transition-all hover:shadow-md">
-                                        <AccordionTrigger className="hover:no-underline p-6 group">
-                                            <div className="flex items-center justify-between w-full pr-4 text-left">
-                                                <div className="flex items-center gap-4">
-                                                    <div className="h-10 w-10 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-data-[state=open]:bg-blue-500 group-data-[state=open]:text-white transition-colors">
-                                                        <Users className="h-5 w-5" />
+                                        <AccordionTrigger className="hover:no-underline p-4 md:p-6 group">
+                                            <div className="flex items-center justify-between w-full pr-2 md:pr-4 text-left gap-2">
+                                                <div className="flex items-center gap-3 md:gap-4 min-w-0">
+                                                    <div className="h-9 w-9 md:h-10 md:w-10 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center group-data-[state=open]:bg-blue-500 group-data-[state=open]:text-white transition-colors shrink-0">
+                                                        <Users className="h-4 w-4 md:h-5 md:w-5" />
                                                     </div>
-                                                    <div>
-                                                        <div className="flex items-center gap-2">
+                                                    <div className="min-w-0">
+                                                        <div className="flex flex-wrap items-center gap-1 md:gap-2">
                                                             <p className="text-[9px] font-black text-blue-500 uppercase tracking-widest">Active Player</p>
                                                             {hasAIExplanation && (
                                                                 <Badge className="bg-purple-500/10 text-purple-500 border-purple-500/20 text-[7px] h-3.5 px-1 font-black">
-                                                                    <Sparkles className="h-2 w-2 mr-0.5" /> AI INSIGHT
-                                                                </Badge>
-                                                            )}
-                                                            {maxEdge >= 25 && (
-                                                                <Badge className="bg-orange-500 text-white border-none text-[8px] font-black h-3.5 px-1.5 ml-1 animate-pulse">
-                                                                    🔥 HIGH CONFIDENCE
+                                                                    <Sparkles className="h-2 w-2 mr-0.5" /> AI
                                                                 </Badge>
                                                             )}
                                                         </div>
-                                                        <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none mt-0.5">{playerName}</h3>
+                                                        <h3 className="text-base md:text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none mt-0.5 truncate">{playerName}</h3>
                                                     </div>
                                                 </div>
-                                                <div className="flex items-center gap-3">
-                                                    <Badge className="bg-emerald-500 text-white border-0 text-[10px] font-black px-3 py-1 rounded-full">
-                                                        +{maxEdge.toFixed(1)}% EDGE
+                                                <div className="flex items-center gap-2 md:gap-3 shrink-0">
+                                                    <Badge className="bg-emerald-500 text-white border-0 text-[9px] md:text-[10px] font-black px-2 md:px-3 py-0.5 md:py-1 rounded-full whitespace-nowrap">
+                                                        +{maxEdge.toFixed(1)}%
                                                     </Badge>
-                                                    <ChevronDown className="h-4 w-4 text-slate-300 group-data-[state=open]:rotate-180 transition-transform duration-300" />
+                                                    <ChevronDown className="h-4 w-4 text-slate-300 group-data-[state=open]:rotate-180 transition-transform duration-300 hidden md:block" />
                                                 </div>
                                             </div>
                                         </AccordionTrigger>
-                                        <AccordionContent className="px-6 pb-6 pt-0 border-t border-slate-50 dark:border-white/5">
-                                            <div className="pt-6 space-y-6">
+                                        <AccordionContent className="px-4 md:px-6 pb-4 md:pb-6 pt-0 border-t border-slate-50 dark:border-white/5">
+                                            <div className="pt-4 md:pt-6 space-y-4 md:space-y-6">
                                                 {playerBets.map(bet => (
-                                                    <div key={bet.id} className="space-y-6">
-                                                        <div className="flex items-center justify-between bg-slate-50 dark:bg-black/20 p-6 rounded-[24px]">
+                                                    <div key={bet.id} className="space-y-4 md:space-y-6">
+                                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-black/20 p-4 md:p-6 rounded-[20px] md:rounded-[24px]">
                                                             <div className="space-y-1">
                                                                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{bet.prop_type}</p>
-                                                                <p className="text-xl font-black text-slate-900 dark:text-white">{bet.bet_side} {bet.line}</p>
+                                                                <p className="text-lg md:text-xl font-black text-slate-900 dark:text-white">{bet.bet_side} {bet.line}</p>
                                                             </div>
-                                                            <div className="text-right space-y-1">
+                                                            <div className="sm:text-right space-y-1">
                                                                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Market: <span className="text-blue-500">{bet.bookmaker}</span></p>
-                                                                <p className="text-xl font-mono font-black text-slate-900 dark:text-white">{bet.odds.toFixed(2)}</p>
+                                                                <p className="text-lg md:text-xl font-mono font-black text-slate-900 dark:text-white">{bet.odds.toFixed(2)}</p>
                                                             </div>
                                                         </div>
 
                                                         {bet.explanation && (
-                                                            <div className="px-2">
-                                                                <div className="flex items-center gap-2 mb-3">
+                                                            <div className="px-1 md:px-2">
+                                                                <div className="flex items-center gap-2 mb-2 md:mb-3">
                                                                     <BrainCircuit className="h-4 w-4 text-emerald-500" />
-                                                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-900 dark:text-white italic">AI Analyst Insight</span>
+                                                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-900 dark:text-white italic">AI Insight</span>
                                                                 </div>
-                                                                <p className="text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed italic">
+                                                                <p className="text-xs md:text-sm font-medium text-slate-600 dark:text-slate-400 leading-relaxed italic">
                                                                     "{bet.explanation}"
                                                                 </p>
                                                             </div>
                                                         )}
 
-                                                        <div className="grid grid-cols-2 gap-4">
-                                                            <div className="bg-emerald-500 p-6 rounded-[24px] text-white">
-                                                                <p className="text-[9px] font-black uppercase tracking-widest opacity-70 mb-1">Est. Profit</p>
-                                                                <div className="flex items-center text-2xl font-black italic tracking-tighter">
-                                                                    <DollarSign className="h-5 w-5" />
+                                                        <div className="grid grid-cols-2 gap-3 md:gap-4">
+                                                            <div className="bg-emerald-500 p-4 md:p-6 rounded-[20px] md:rounded-[24px] text-white">
+                                                                <p className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-70 mb-1">Est. Profit</p>
+                                                                <div className="flex items-center text-lg md:text-2xl font-black italic tracking-tighter">
+                                                                    <DollarSign className="h-4 w-4 md:h-5 md:w-5" />
                                                                     {(bankroll * bet.kelly_stake * (bet.odds - 1)).toFixed(2)}
                                                                 </div>
                                                             </div>
-                                                            <div className="bg-slate-900 dark:bg-white p-6 rounded-[24px] text-white dark:text-black">
-                                                                <p className="text-[9px] font-black uppercase tracking-widest opacity-70 mb-1">Recommended Bet</p>
-                                                                <div className="flex items-center text-2xl font-black italic tracking-tighter">
-                                                                    <DollarSign className="h-5 w-5" />
+                                                            <div className="bg-slate-900 dark:bg-white p-4 md:p-6 rounded-[20px] md:rounded-[24px] text-white dark:text-black">
+                                                                <p className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-70 mb-1">Rec. Bet</p>
+                                                                <div className="flex items-center text-lg md:text-2xl font-black italic tracking-tighter">
+                                                                    <DollarSign className="h-4 w-4 md:h-5 md:w-5" />
                                                                     {(bankroll * bet.kelly_stake).toFixed(2)}
                                                                 </div>
                                                             </div>
@@ -253,16 +248,16 @@ function CountdownTimer({ targetDate }: { targetDate: string }) {
     }, [targetDate]);
 
     return (
-        <div className="flex items-center gap-6">
-            <div className="flex items-center gap-4 px-8 py-4 bg-white dark:bg-[#1C1C1E] rounded-3xl border border-slate-100 dark:border-white/5 shadow-sm">
-                <Timer className={`h-4 w-4 ${timeLeft === 'LIVE' ? 'text-red-500 animate-pulse' : 'text-slate-400'}`} />
+        <div className="flex items-center gap-3 md:gap-6">
+            <div className="flex items-center gap-3 md:gap-4 px-4 md:px-8 py-3 md:py-4 bg-white dark:bg-[#1C1C1E] rounded-2xl md:rounded-3xl border border-slate-100 dark:border-white/5 shadow-sm">
+                <Timer className={`h-3.5 w-3.5 md:h-4 md:w-4 ${timeLeft === 'LIVE' ? 'text-red-500 animate-pulse' : 'text-slate-400'}`} />
                 <div className="flex flex-col">
-                    <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest leading-none mb-1">Tip-off In</span>
-                    <span className={`text-lg font-black tracking-tight italic ${timeLeft === 'LIVE' ? 'text-red-600' : 'text-slate-900 dark:text-white'}`}>{timeLeft}</span>
+                    <span className="text-[8px] md:text-[9px] font-black text-slate-300 uppercase tracking-widest leading-none mb-0.5 md:mb-1">Tip-off</span>
+                    <span className={`text-base md:text-lg font-black tracking-tight italic ${timeLeft === 'LIVE' ? 'text-red-600' : 'text-slate-900 dark:text-white'}`}>{timeLeft}</span>
                 </div>
             </div>
             {timeLeft !== 'LIVE' && (
-                <Badge variant="outline" className={`h-8 px-3 rounded-xl border ${isFar ? 'border-blue-200 text-blue-500' : 'border-emerald-200 text-emerald-500'} text-[10px] font-black uppercase tracking-widest`}>
+                <Badge variant="outline" className={`h-7 md:h-8 px-2 md:px-3 rounded-lg md:rounded-xl border ${isFar ? 'border-blue-200 text-blue-500' : 'border-emerald-200 text-emerald-500'} text-[9px] md:text-[10px] font-black uppercase tracking-widest hidden sm:flex`}>
                     {isFar ? '15m Refresh' : '1m Refresh'}
                 </Badge>
             )}

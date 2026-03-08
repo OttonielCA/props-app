@@ -15,7 +15,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const getUser = async () => {
-      console.log("DEBUG: AuthProvider Loaded"); // Force Update
       const { data: { session } } = await supabase.auth.getSession();
       if (session?.user) {
         setUser(session.user);
@@ -28,9 +27,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         
         if (error) {
             console.error("PROFILE FETCH ERROR:", error);
-            console.log("User ID:", session.user.id);
-        } else {
-            console.log("Profile Fetched:", profile);
         }
 
         setRole(profile?.role || 'user');

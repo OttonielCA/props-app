@@ -1,43 +1,16 @@
 import axios from 'axios';
+import { supabase } from './supabase';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
-// Get auth token from localStorage (Supabase v2 compatible)
-const getAuthToken = () => {
-  if (typeof window === 'undefined') return null;
-  
+// Get auth token via Supabase session (handles token refresh automatically)
+const getAuthToken = async (): Promise<string | null> => {
   try {
-    // Supabase v2 stores token as JSON in keys like "sb-<project-ref>-auth-token"
-    // Find the key that matches the pattern
-    const supabaseKey = Object.keys(localStorage).find(key => 
-      key.startsWith('sb-') && key.endsWith('-auth-token')
-    );
-    
-    if (supabaseKey) {
-      const tokenData = localStorage.getItem(supabaseKey);
-      if (tokenData) {
-        const parsed = JSON.parse(tokenData);
-        // Return the access_token from the session object
-        return parsed.access_token || null;
-      }
-    }
-    
-    // Fallback: try the old keys
-    const fallbackToken = localStorage.getItem('sb-token') || localStorage.getItem('supabase.auth.token');
-    if (fallbackToken) {
-      // Try to parse it in case it's JSON
-      try {
-        const parsed = JSON.parse(fallbackToken);
-        return parsed.access_token || fallbackToken;
-      } catch {
-        return fallbackToken;
-      }
-    }
-  } catch (e) {
-    console.error('Error getting auth token:', e);
+    const { data: { session } } = await supabase.auth.getSession();
+    return session?.access_token || null;
+  } catch {
+    return null;
   }
-  
-  return null;
 };
 
 // Axios instance with auth header
@@ -45,8 +18,8 @@ const apiClient = axios.create({
   baseURL: API_URL,
 });
 
-apiClient.interceptors.request.use((config) => {
-  const token = getAuthToken();
+apiClient.interceptors.request.use(async (config) => {
+  const token = await getAuthToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from services.nba import get_player_gamelog, find_player_id_by_name, DB_PATH, get_player_team_name, get_cached_player_info, save_player_info, get_team_defense_factor
 from services.odds import get_nba_events, get_nba_game_odds, get_prop_key
 from services.analytics import calculate_weighted_stats, calculate_normal_probability, calculate_ev, kelly_criterion, generate_bet_explanation
-from services.db import save_bet_to_supabase, get_active_bets_supabase, clear_active_bets_supabase, get_pending_bets_supabase, save_history_supabase, get_history_supabase, get_all_history_supabase, get_history_for_stats, get_user_from_token, get_user_bankroll, update_user_bankroll, get_user_profile, get_system_config, update_system_config, is_user_admin
+from services.db import save_bet_to_supabase, get_active_bets_supabase, clear_active_bets_supabase, get_pending_bets_supabase, save_history_supabase, get_history_supabase, get_all_history_supabase, get_history_for_stats, get_history_count_supabase, get_user_from_token, get_user_bankroll, update_user_bankroll, get_user_profile, get_system_config, update_system_config, is_user_admin
 from models import ValueBet, ValueBetsResponse, OddsPoint, BacktestResponse, BacktestPoint
 from datetime import datetime, timezone, timedelta
 from pydantic import BaseModel
@@ -25,14 +25,21 @@ app = FastAPI(title="NBA Player Props Value Bets")
 def read_root():
     return {"status": "ok", "message": "NBA Prop Scanner Backend is Running"}
 
-# CORS
 # CORS Configuration
+ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "https://localhost:3000",
+]
+FRONTEND_URL = os.getenv("FRONTEND_URL")
+if FRONTEND_URL:
+    ALLOWED_ORIGINS.append(FRONTEND_URL)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 MARKET_STAT_MAP = {
@@ -460,29 +467,26 @@ async def get_system_status(user=Depends(get_current_user)):
 
 @app.get("/api/bets/history")
 async def get_bet_history(user=Depends(get_current_user)):
-    # Fetch recent history for display list
+    # Fetch recent history for display list (last 100 with all columns)
     history = get_history_supabase()
-    
-    # Lifetime Total for the counter
-    all_history = get_all_history_supabase()
-    lifetime_total = len(all_history)
-    
-    # Rolling 100 stats for the cards
-    rolling_rows = get_history_for_stats(limit=100)
-    
+
+    # Lifetime total via count-only query (no data transfer)
+    lifetime_total = get_history_count_supabase()
+
+    # Compute rolling stats from the already-fetched history list
     sim_wins = 0
     sim_total = 0
-    for bet in rolling_rows:
-        if bet.get('kelly_fraction', 0) > 0.01: 
+    for bet in history:
+        if bet.get('kelly_fraction', 0) > 0.01:
              sim_total += 1
              if bet['result'] == 'Won': sim_wins += 1
-    
+
     hit_rate = (sim_wins / sim_total * 100) if sim_total > 0 else 0.0
-    
+
     return {
-        "history": history, 
-        "wins": sim_wins, 
-        "total": sim_total, # This is 'rolling_total' used for hit rate label
+        "history": history,
+        "wins": sim_wins,
+        "total": sim_total,
         "lifetime_total": lifetime_total,
         "hit_rate": round(hit_rate, 1)
     }
@@ -554,7 +558,11 @@ async def update_bankroll(data: BankrollUpdate, user=Depends(get_current_user)):
     return {"status": "ok", "bankroll": data.bankroll}
 
 @app.post("/api/system/mode/{mode}")
-async def set_system_mode(mode: str):
+async def set_system_mode(mode: str, user=Depends(get_current_user)):
+    if not user or not is_user_admin(user.id):
+        raise HTTPException(status_code=403, detail="Admin privileges required")
+    if mode not in ("stop", "play", "restart"):
+        raise HTTPException(status_code=400, detail="Invalid mode. Must be: stop, play, restart")
     global IS_STOPPED, NEXT_SCAN_TIME, REMAINING_SECONDS_ON_STOP, STARTUP_TIME, CACHED_EVENTS, LAST_SCHEDULE_SYNC
     now = datetime.now(timezone.utc)
     if mode == "stop":
@@ -573,7 +581,11 @@ async def set_system_mode(mode: str):
     return {"status": "ok", "mode": mode}
 
 @app.post("/api/system/limit/{limit}")
-async def set_bet_limit(limit: int):
+async def set_bet_limit(limit: int, user=Depends(get_current_user)):
+    if not user or not is_user_admin(user.id):
+        raise HTTPException(status_code=403, detail="Admin privileges required")
+    if not (10 <= limit <= 200):
+        raise HTTPException(status_code=400, detail="Limit must be between 10 and 200")
     global BET_LIMIT
     BET_LIMIT = limit
     add_log(f"SCAN CAPACITY: {limit} props per cycle")
